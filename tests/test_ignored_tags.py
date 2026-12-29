@@ -30,3 +30,23 @@ def test_head_is_ignored():
 
     assert result.text == "a\n\n"
     assert result.entities == []
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        '<p>a</p><noscript><iframe src="https://e.com"></iframe></noscript>',
+        "<p>a</p><template><table><tr><td>x</td></tr></table></template>",
+        '<head><base href="https://e.com"></head><p>a</p>',
+    ],
+)
+def test_unsupported_tag_in_ignored_tag(html):
+    result = transform_html(html)
+
+    assert result.text == "a\n\n"
+    assert result.entities == []
+
+
+def test_unsupported_tag_after_ignored_tag():
+    with pytest.raises(ValueError, match="Unsupported tag: iframe"):
+        transform_html("<template>a</template><iframe></iframe>")
