@@ -164,7 +164,7 @@ def conv(html, **kwargs):
         ),
         (
             '<p><progress value="5" max="10"></progress> x</p>',
-            "<p>🟦🟦🟦🟦🟦🟩⬜⬜⬜⬜ x</p>",
+            "<p>🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜ x</p>",
             "space after progress",
         ),
         ("<p><q> x</q></p>", "<p>“ x”</p>", "space in quote"),
@@ -176,7 +176,7 @@ def conv(html, **kwargs):
         ('<a href="">x</a>', "x", "empty href is no link"),
         (
             '<p><progress value="5" max="10"></progress></p>',
-            "<p>🟦🟦🟦🟦🟦🟩⬜⬜⬜⬜</p>",
+            "<p>🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜</p>",
             "progress",
         ),
     ],

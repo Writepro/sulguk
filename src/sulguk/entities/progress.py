@@ -48,7 +48,7 @@ class Progress(Entity):
             fractional = raw_length % 1
             if fractional < 0.25:
                 half = False
-            if fractional < 0.75:
+            elif fractional < 0.75:
                 half = True
             else:
                 half = False
