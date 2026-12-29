@@ -219,7 +219,19 @@ EMPTY_BLOCK_TAGS = (
 
 # tags which are shown even without any text inside
 VISIBLE_EMPTY_TAGS = frozenset(
-    {"img", "input", "br", "wbr", "tg-emoji", "progress", "meter", "tg-map"},
+    {
+        "img",
+        "video",
+        "audio",
+        "tg-document",
+        "input",
+        "br",
+        "wbr",
+        "tg-emoji",
+        "progress",
+        "meter",
+        "tg-map",
+    },
 )
 
 # tags which are written as another tag

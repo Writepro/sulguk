@@ -445,3 +445,17 @@ def test_text_only_parents(html, expected, name):
 
 def test_summary_outside_of_details_is_kept():
     assert conv("<summary>s</summary>") == "<summary>s</summary>"
+
+
+@pytest.mark.parametrize("wrapper", ["div", "p", "blockquote"])
+@pytest.mark.parametrize(
+    "media",
+    [
+        '<img src="https://e.com/f">',
+        '<video src="https://e.com/f"></video>',
+        '<audio src="https://e.com/f"></audio>',
+        '<tg-document src="https://e.com/f"></tg-document>',
+    ],
+)
+def test_block_with_only_media_is_kept(wrapper, media):
+    assert media in conv(f"<{wrapper}>{media}</{wrapper}>")
