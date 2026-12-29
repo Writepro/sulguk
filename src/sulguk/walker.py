@@ -2,7 +2,7 @@ from typing import Any
 
 from lxml.etree import Element, ElementTree
 
-from .entities import Entity, Group, Text
+from .entities import Entity, Group, Stub, Text
 from .mapper import Attrs, Mapper
 
 
@@ -24,6 +24,9 @@ class Walker:
             return
 
         parent_entity.add(entity)
+        if isinstance(entity, Stub):
+            # nothing inside is shown, so any tag is allowed there
+            return
 
         target = inner if inner is not None else entity
         if elem.text:
