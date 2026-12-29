@@ -182,3 +182,9 @@ def test_blockquote_list_item_keeps_entity():
     assert result.entities == [
         MessageEntity(type="blockquote", offset=3, length=5),
     ]
+
+
+def test_unknown_numbering_type_is_decimal():
+    result = transform_html('<ol type="disc"><li>a</li><li>b</li></ol>')
+
+    assert result.text == "1. a\n2. b\n"

@@ -203,10 +203,7 @@ class Mapper:
         is_reversed = self._find_attr("reversed", attrs, ...)
 
         type_ = self._find_attr("type", attrs)
-        if not type_:
-            ol_format = NumberFormat.DECIMAL
-        else:
-            ol_format = OL_FORMAT[type_]
+        ol_format = OL_FORMAT.get(type_, NumberFormat.DECIMAL)
 
         return inner, ListGroup(
             numbered=True,
